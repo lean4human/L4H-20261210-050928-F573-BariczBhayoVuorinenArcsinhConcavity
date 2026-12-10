@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050928-F573-BariczBhayoVuorinenArcsinhConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed real $x\\in(0,1)$, the map $p\\mapsto\\operatorname{arcsinh}_p(x)$ is strictly concave on $(0,\\infty)$, where\n\n$$\n\\operatorname{arcsinh}_p(x)=\\int_0^x (1+t^p)^{-1/p}\\,dt\n$$",
+          "title": "Baricz–Bhayo–Vuorinen Conjecture 2.4 on strict concavity of generalized inverse hyperbolic sine",
+          "value": "The conjecture asks how the defining integral bends as the parameter varies at a fixed argument across the full positive parameter range."
+        },
+        "zh": {
+          "statement": "对每个固定的实数 $x\\in(0,1)$，映射 $p\\mapsto\\operatorname{arcsinh}_p(x)$ 在 $(0,\\infty)$ 上严格凹，其中\n\n$$\n\\operatorname{arcsinh}_p(x)=\\int_0^x (1+t^p)^{-1/p}\\,dt\n$$",
+          "title": "Baricz–Bhayo–Vuorinen 猜想 2.4 的严格凹性命题（广义反双曲正弦）",
+          "value": "本猜想固定自变量，考察定义积分在整个正参数范围内是否具有严格凹性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Barkat Ali Bhayo",
+          "Matti Vuorinen"
+        ],
+        "locator": "§2, Conjecture 2.4, first sentence, printed p. 306 (PDF p. 4).",
+        "path": "README.md",
+        "prior_credit": "Baricz, Bhayo, and Vuorinen posed the strict-concavity assertion in the journal. The cited TrureTuring Lean declaration refutes that assertion with a midpoint counterexample.",
+        "revision": "46b64d3540c10700f8173d4578b0b8f3f7279983",
+        "sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c"
+      },
+      "state": "preparing",
+      "target_digest": "e4172389de13eca26465eb9146ca67031c5bdd04d803eb56a49807a3123c81ab"
+    }
+  }
 }

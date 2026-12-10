@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For p > 0 the inner power at t = 0 is zero and the outer base is one, so the lower endpoint in the manuscript represents a defined integrand.",
+      "clause": "integral-definition",
+      "conclusion": "The definition gives the real function value arcsinh_p(x) used in all instances of the strict concavity assertion.",
+      "definitions": "The inner Real.rpow is t^p and the outer Real.rpow raises 1+t^p to the real exponent -1/p. The interval integral has lower limit 0 and upper limit x.",
+      "dependencies": "Mathlib supplies the real interval integral and Real.rpow. The frozen definition uses the integral representation given by the authors on printed page 304.",
+      "hypotheses": "The journal applies the integral here for 0 < x < 1 and p > 0. Those hypotheses enter through the enclosing proposition and its parameter domain.",
+      "nonvacuity": "For x = 1/4 and p = 1, the integral is over an interval of positive length with a positive continuous integrand.",
+      "quantifiers": "The definition accepts two real arguments p and x. The variable t is bound by the interval integral, with the same p held constant throughout each evaluation.",
+      "scope_and_credit": "The source for this definition is the third one-parameter integral in Section 1 of the 2015 Filomat article by Baricz, Bhayo, and Vuorinen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses exclude both endpoints x = 0 and x = 1, and exclude p = 0. They admit every p between 0 and 1 and every p at least 1.",
+      "clause": "real-argument-and-parameter-domains",
+      "conclusion": "For every real x satisfying both inequalities, the same parameter map is required to be strictly concave on all of Ioi 0.",
+      "definitions": "The pair of strict inequalities expresses the open interval (0,1). The set Ioi (0 : ℝ) consists of precisely the positive real parameters.",
+      "dependencies": "Mathlib supplies Set.Ioi and the real order. The quantified conditions occur directly in the frozen target body.",
+      "hypotheses": "The source’s x in (0,1) corresponds to 0 < x and x < 1 in Lean. The parameter restriction p > 0 is encoded by membership in Ioi 0.",
+      "nonvacuity": "The argument x = 1/4 is allowed. The positive ray contains distinct endpoints 1/24 and 1/8 together with their average.",
+      "quantifiers": "The outer universal binder ranges over real x. It fixes each admissible x throughout the inner comparison of real parameter values.",
+      "scope_and_credit": "These domains are the ones in the first sentence of journal Conjecture 2.4. The p > 1 restriction belongs to the following unit-step inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive parameters every convex combination stays on the same ray. Coincident endpoints and zero weights are outside the strict inequality cases.",
+      "clause": "strict-parameter-concavity",
+      "conclusion": "StrictConcaveOn requires the value at the convex combination to be strictly greater than the weighted average of the endpoint values, as stated by the journal.",
+      "definitions": "The Lean function fun p => bariczBhayoVuorinenArcsinh p x evaluates the source integral as p varies at the same real argument x.",
+      "dependencies": "Mathlib supplies StrictConcaveOn over the real scalar field. Its function argument is the frozen interval-integral definition at fixed x.",
+      "hypotheses": "Both parameter endpoints lie in the positive ray. Positive convex weights and distinct endpoints are the cases that require strict comparison.",
+      "nonvacuity": "At x = 1/4, the distinct positive parameters 1/24 and 1/8 with weights 1/2 and 1/2 provide an admissible comparison at 1/12.",
+      "quantifiers": "For each fixed admissible x, StrictConcaveOn quantifies over distinct p values in the positive ray and positive weights with sum one.",
+      "scope_and_credit": "The three journal authors posed the affirmative assertion. The fixed TrureTuring result supplies a later disproof of that first sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "357ff5390fb3fd4cdbc5ea8f949f5a0100031f895e3b3842af2c01e0cbe1c3cd",
+  "repository": "lean4human/L4H-20261210-050928-F573-BariczBhayoVuorinenArcsinhConcavity",
+  "reviewer_operation": "site-review-D9tz815ChDtSl1eFsm4SpFd48MaMkSp5VwaA0b-pyoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen assertion is the first sentence of journal Conjecture 2.4 on printed page 306. Its one-parameter integral on printed page 304, the universal fixed-argument scope and positivity conditions, and strict concavity in the real parameter are accounted for in the three exact README and Target anchors. The next sentence has a distinct unit-step product inequality on p > 1, which is tracked at its own permanent problem ID. Conjecture 2.5 concerns five direct generalized functions. The frozen proposition retains the affirmative assertion posed by the journal authors. The fixed TrureTuring declaration supplies the later negation of that same assertion.",
+  "source_digest": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c",
+  "target_id": "proposition"
+}

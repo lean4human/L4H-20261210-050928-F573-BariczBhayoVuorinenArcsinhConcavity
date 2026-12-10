@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\n\\operatorname{arcsinh}_p(x)=\\int_0^x (1+t^p)^{-1/p}\\,dt\n$$",
+      "id": "integral-definition",
+      "lean_fragment": "noncomputable def bariczBhayoVuorinenArcsinh (p x : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..x, Real.rpow (1 + Real.rpow t p) (-1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The argument $x$ is fixed with $0<x<1$. The varying parameter $p$ is real and positive.",
+      "id": "real-argument-and-parameter-domains",
+      "lean_fragment": "∀ x : ℝ, 0 < x → x < 1 →\n    StrictConcaveOn ℝ (Ioi (0 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed real $x\\in(0,1)$, the map $p\\mapsto\\operatorname{arcsinh}_p(x)$ is strictly concave on $(0,\\infty)$",
+      "id": "strict-parameter-concavity",
+      "lean_fragment": "StrictConcaveOn ℝ (Ioi (0 : ℝ)) (fun p => bariczBhayoVuorinenArcsinh p x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46b64d3540c10700f8173d4578b0b8f3f7279983",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the first sentence of Filomat Conjecture 2.4 using the interval integral from Section 1 and strict concavity over the positive reals.",
+      "credit": "Árpád Baricz, Barkat Ali Bhayo, and Matti Vuorinen posed the assertion in Filomat 29(2) (2015), page 306. The fixed TrureTuring declaration supplies a later Lean disproof.",
+      "motivation": "The defining integral depends on a real parameter. The conjecture asks whether varying that parameter at a fixed argument gives strict concavity across the entire positive real axis.",
+      "statement": "For each fixed real $x\\in(0,1)$, the map $p\\mapsto\\operatorname{arcsinh}_p(x)$ is strictly concave on $(0,\\infty)$, where\n\n$$\n\\operatorname{arcsinh}_p(x)=\\int_0^x (1+t^p)^{-1/p}\\,dt\n$$",
+      "title": "Baricz–Bhayo–Vuorinen Conjecture 2.4 on strict concavity of generalized inverse hyperbolic sine"
+    },
+    "zh": {
+      "contribution": "形式化目标用第 1 节的实区间积分定义广义反双曲正弦，并逐项表达期刊版猜想 2.4 首句的参数严格凹性。",
+      "credit": "Árpád Baricz、Barkat Ali Bhayo 和 Matti Vuorinen 在《Filomat》29(2)（2015 年）第 306 页提出该命题。后续 Lean 否证归于所引 TrureTuring 固定声明。",
+      "motivation": "广义反双曲正弦的定义积分依赖实参数。原猜想固定自变量，询问函数在整个正实参数区间是否严格凹。",
+      "statement": "对每个固定的实数 $x\\in(0,1)$，映射 $p\\mapsto\\operatorname{arcsinh}_p(x)$ 在 $(0,\\infty)$ 上严格凹，其中\n\n$$\n\\operatorname{arcsinh}_p(x)=\\int_0^x (1+t^p)^{-1/p}\\,dt\n$$",
+      "title": "Baricz–Bhayo–Vuorinen 猜想 2.4 的严格凹性命题（广义反双曲正弦）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-050928-F573-BariczBhayoVuorinenArcsinhConcavity",
+  "review_scope": {
+    "boundary_cases": "The strict argument bounds exclude x = 0 and x = 1, and Ioi 0 excludes p = 0. The integration may start at t = 0 because t is the bound integration variable and p is positive on the target domain.",
+    "correspondence": {
+      "conclusion": "StrictConcaveOn on the real open ray expresses the strict inequality with the value at an interior convex combination above the weighted endpoint values.",
+      "correspondence": "The frozen README’s integral, fixed-argument convention, parameter range and strict concavity occur in the definition and proposition as exact Lean fragments.",
+      "definitions": "The one-parameter integral on printed page 304 has real integration bounds 0 and x and integrand (1+t^p)^(-1/p). The two Real.rpow applications encode the inner and outer powers.",
+      "hypotheses": "The theorem target quantifies over every real x under the separate strict bounds 0 < x and x < 1. The varying real parameter belongs to the open ray p > 0.",
+      "reviewer": "site-review-D9tz815ChDtSl1eFsm4SpFd48MaMkSp5VwaA0b-pyoY",
+      "scope": "This target is the first sentence of journal Conjecture 2.4. The following unit-step product inequality for p > 1 has its own source and site coordinates.",
+      "source_statement": "Filomat 29(2), printed page 306, Conjecture 2.4 first sentence fixes x in (0,1) and asserts strict concavity of p ↦ arcsinh_p(x) throughout (0,∞)."
+    },
+    "dependencies": "The target imports Mathlib for the real interval integral, Real.rpow, Ioi and StrictConcaveOn. The integral formula supplies the generalized inverse function directly.",
+    "domains": "Both arguments of bariczBhayoVuorinenArcsinh are real. The quantifier fixes any x in (0,1) before the parameter map ranges over Ioi (0 : ℝ).",
+    "nonvacuity": "For example, x = 1/4 satisfies both argument bounds. The ray contains distinct real parameters 1/24 and 1/8 and their interior midpoint 1/12.",
+    "preparer": "site-publication-46b64d3540c10700f8173d4578b0b8f3f7279983",
+    "reviewer": "site-review-D9tz815ChDtSl1eFsm4SpFd48MaMkSp5VwaA0b-pyoY",
+    "source_sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c",
+    "target_digest": "e4172389de13eca26465eb9146ca67031c5bdd04d803eb56a49807a3123c81ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Barkat Ali Bhayo",
+      "Matti Vuorinen"
+    ],
+    "locator": "§2, Conjecture 2.4, first sentence, printed p. 306 (PDF p. 4).",
+    "path": "README.md",
+    "prior_credit": "Baricz, Bhayo, and Vuorinen posed the strict-concavity assertion in the journal. The cited TrureTuring Lean declaration refutes that assertion with a midpoint counterexample.",
+    "revision": "46b64d3540c10700f8173d4578b0b8f3f7279983",
+    "sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c"
+  },
+  "source_digest": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c",
+  "sources": {
+    "README.md": {
+      "sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\n\nnoncomputable def bariczBhayoVuorinenArcsinh (p x : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..x, Real.rpow (1 + Real.rpow t p) (-1 / p)\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 0 < x → x < 1 →\n    StrictConcaveOn ℝ (Ioi (0 : ℝ)) (fun p => bariczBhayoVuorinenArcsinh p x)\n",
+    "state": "preparing",
+    "target_digest": "e4172389de13eca26465eb9146ca67031c5bdd04d803eb56a49807a3123c81ab"
+  },
+  "target_id": "proposition"
+}

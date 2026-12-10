@@ -24,6 +24,30 @@
           "value": "本猜想固定自变量，考察定义积分在整个正参数范围内是否具有严格凹性。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict argument bounds exclude x = 0 and x = 1, and Ioi 0 excludes p = 0. The integration may start at t = 0 because t is the bound integration variable and p is positive on the target domain.",
+        "correspondence": {
+          "conclusion": "StrictConcaveOn on the real open ray expresses the strict inequality with the value at an interior convex combination above the weighted endpoint values.",
+          "correspondence": "The frozen README’s integral, fixed-argument convention, parameter range and strict concavity occur in the definition and proposition as exact Lean fragments.",
+          "definitions": "The one-parameter integral on printed page 304 has real integration bounds 0 and x and integrand (1+t^p)^(-1/p). The two Real.rpow applications encode the inner and outer powers.",
+          "hypotheses": "The theorem target quantifies over every real x under the separate strict bounds 0 < x and x < 1. The varying real parameter belongs to the open ray p > 0.",
+          "reviewer": "site-review-D9tz815ChDtSl1eFsm4SpFd48MaMkSp5VwaA0b-pyoY",
+          "scope": "This target is the first sentence of journal Conjecture 2.4. The following unit-step product inequality for p > 1 has its own source and site coordinates.",
+          "source_statement": "Filomat 29(2), printed page 306, Conjecture 2.4 first sentence fixes x in (0,1) and asserts strict concavity of p ↦ arcsinh_p(x) throughout (0,∞)."
+        },
+        "dependencies": "The target imports Mathlib for the real interval integral, Real.rpow, Ioi and StrictConcaveOn. The integral formula supplies the generalized inverse function directly.",
+        "domains": "Both arguments of bariczBhayoVuorinenArcsinh are real. The quantifier fixes any x in (0,1) before the parameter map ranges over Ioi (0 : ℝ).",
+        "evidence": {
+          "audit_sha256": "36c36f47ecd0e44846da09b8151efac5cd706f026614c75ec51867d40af445c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "357ff5390fb3fd4cdbc5ea8f949f5a0100031f895e3b3842af2c01e0cbe1c3cd"
+        },
+        "nonvacuity": "For example, x = 1/4 satisfies both argument bounds. The ray contains distinct real parameters 1/24 and 1/8 and their interior midpoint 1/12.",
+        "preparer": "site-publication-46b64d3540c10700f8173d4578b0b8f3f7279983",
+        "reviewer": "site-review-D9tz815ChDtSl1eFsm4SpFd48MaMkSp5VwaA0b-pyoY",
+        "source_sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c",
+        "target_digest": "e4172389de13eca26465eb9146ca67031c5bdd04d803eb56a49807a3123c81ab"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "46b64d3540c10700f8173d4578b0b8f3f7279983",
         "sha256": "16ad0cdaf3a0bdf95aaa2c228eecf81531b9cdb38ee1b0e424740073b002a98c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e4172389de13eca26465eb9146ca67031c5bdd04d803eb56a49807a3123c81ab"
     }
   }
